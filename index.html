@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHL Vision | Pré-Recuperação Judicial e Saída Estruturada</title>
+  <meta name="description" content="Antes da recuperação judicial, avalie se existe uma saída estruturada para reorganizar dívida, preservar valor e preparar uma negociação estratégica." />
+
+  <style>
+    :root{
+      --bg:#050505;
+      --bg2:#0c0c0c;
+      --text:#151515;
+      --muted:#666666;
+      --white:#ffffff;
+      --off:#f7f4eb;
+      --off2:#eee8d8;
+      --gold:#c9a24a;
+      --gold2:#e1bf69;
+      --line:#ddd3bd;
+      --brown:#7a6126;
+      --card:#ffffff;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:var(--off);
+      line-height:1.55;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1180px,92%);margin:0 auto}
+
+    header{
+      position:absolute;
+      top:0;
+      width:100%;
+      z-index:10;
+      color:white;
+      padding:26px 0;
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:28px;
+    }
+    .brand{
+      font-size:26px;
+      font-weight:800;
+      letter-spacing:.2px;
+      line-height:1;
+    }
+    .brand span{
+      display:block;
+      margin-top:6px;
+      color:#d5c492;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1.6px;
+      text-transform:uppercase;
+    }
+    .menu{
+      display:flex;
+      align-items:center;
+      gap:32px;
+      color:#ece7d9;
+      font-size:15px;
+    }
+    .menu a{opacity:.92}
+    .menu a:hover{color:var(--gold2);opacity:1}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:999px;
+      padding:14px 24px;
+      font-weight:800;
+      font-size:15px;
+      border:1px solid transparent;
+      transition:.2s ease;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn-gold{
+      background:var(--gold);
+      color:#111;
+      box-shadow:0 10px 28px rgba(201,162,74,.24);
+    }
+    .btn-gold:hover{background:var(--gold2);transform:translateY(-1px)}
+    .btn-outline{
+      color:white;
+      border-color:rgba(255,255,255,.35);
+      background:rgba(255,255,255,.02);
+    }
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold2)}
+    .btn-dark{
+      color:white;
+      background:#111;
+      border-color:#111;
+    }
+    .btn-dark:hover{background:#2a2a2a}
+    .btn-light{
+      color:#111;
+      background:white;
+      border-color:#e4dcc9;
+    }
+    .btn-light:hover{background:#f8f3e7}
+
+    .hero{
+      min-height:760px;
+      color:white;
+      display:flex;
+      align-items:center;
+      padding:140px 0 94px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.86) 45%, rgba(0,0,0,.56) 100%),
+        radial-gradient(circle at 75% 30%, rgba(201,162,74,.25), transparent 24%),
+        linear-gradient(135deg,#111,#242019 55%,#070707);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      right:-220px;
+      top:120px;
+      width:720px;
+      height:720px;
+      border-radius:50%;
+      border:1px solid rgba(201,162,74,.22);
+      box-shadow:0 0 0 80px rgba(201,162,74,.035);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:64px;
+      align-items:center;
+      position:relative;
+      z-index:2;
+    }
+    .kicker{
+      color:var(--gold2);
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:1.8px;
+      font-weight:900;
+      margin-bottom:22px;
+    }
+    h1{
+      font-size:clamp(42px,6vw,78px);
+      line-height:.98;
+      letter-spacing:-2.4px;
+      max-width:940px;
+      margin-bottom:26px;
+      font-weight:900;
+    }
+    .hero p{
+      color:#e8e0cf;
+      font-size:20px;
+      max-width:780px;
+      margin-bottom:34px;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:38px;
+    }
+    .hero-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      color:#ded5bd;
+      font-size:14px;
+      font-weight:700;
+    }
+    .hero-tags span{
+      border-top:1px solid rgba(201,162,74,.42);
+      padding-top:10px;
+      min-width:150px;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:24px;
+      padding:28px;
+      backdrop-filter:blur(12px);
+      box-shadow:0 30px 80px rgba(0,0,0,.35);
+    }
+    .hero-card h3{
+      font-size:25px;
+      margin-bottom:10px;
+      color:white;
+    }
+    .hero-card p{
+      font-size:15px;
+      margin-bottom:22px;
+      color:#ddd4bf;
+    }
+    .checklist{display:grid;gap:12px}
+    .check{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      padding:14px;
+      border-radius:14px;
+      color:#f1eadb;
+      font-size:15px;
+    }
+    .check b{color:var(--gold2)}
+
+    section{padding:88px 0}
+    .section-label{
+      color:var(--brown);
+      text-transform:uppercase;
+      letter-spacing:1.8px;
+      font-size:12px;
+      font-weight:900;
+      margin-bottom:14px;
+    }
+    .section-title{
+      font-size:clamp(30px,4vw,52px);
+      line-height:1.08;
+      letter-spacing:-1.4px;
+      margin-bottom:20px;
+      color:#111;
+    }
+    .section-lead{
+      font-size:19px;
+      color:#4d4d4d;
+      max-width:900px;
+      margin-bottom:36px;
+    }
+
+    .compliance{background:var(--off)}
+    .compliance-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .compliance-card{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:28px;
+      min-height:230px;
+      box-shadow:0 12px 34px rgba(40,30,10,.05);
+    }
+    .compliance-card .icon{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background:#151515;
+      color:var(--gold2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      margin-bottom:20px;
+    }
+    .compliance-card h3{font-size:20px;margin-bottom:10px;color:#111}
+    .compliance-card p{color:#5e5e5e}
+
+    .about{background:white}
+    .split{
+      display:grid;
+      grid-template-columns:.92fr 1.08fr;
+      gap:54px;
+      align-items:start;
+    }
+    .about-box{
+      background:#111;
+      color:white;
+      border-radius:28px;
+      padding:34px;
+      position:sticky;
+      top:24px;
+    }
+    .about-box h3{font-size:28px;margin-bottom:14px}
+    .about-box p{color:#ded6c6}
+    .number-list{display:grid;gap:18px}
+    .number-item{
+      display:grid;
+      grid-template-columns:74px 1fr;
+      gap:22px;
+      align-items:start;
+      padding:26px 0;
+      border-bottom:1px solid #e5dccb;
+    }
+    .number-item:last-child{border-bottom:0}
+    .num{
+      color:var(--gold);
+      font-size:44px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-1px;
+    }
+    .number-item h3{
+      font-size:25px;
+      line-height:1.12;
+      margin-bottom:8px;
+    }
+    .number-item p{color:#5b5b5b}
+
+    .dark-band{
+      color:white;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.80)),
+        radial-gradient(circle at 85% 30%, rgba(201,162,74,.26), transparent 26%),
+        #080808;
+    }
+    .dark-band .section-title,.dark-band .section-lead{color:white}
+    .dark-band .section-label{color:var(--gold2)}
+    .feature-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+    }
+    .feature{
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.06);
+      border-radius:24px;
+      padding:30px;
+    }
+    .feature h3{color:var(--gold2);font-size:23px;margin-bottom:12px}
+    .feature p{color:#e4ddcd}
+
+    .steps-section{background:var(--off)}
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .step{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:28px;
+      min-height:280px;
+      position:relative;
+      overflow:hidden;
+    }
+    .step:before{
+      content:"";
+      position:absolute;
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      right:-48px;
+      top:-48px;
+      background:rgba(201,162,74,.12);
+    }
+    .step .step-num{
+      font-size:48px;
+      color:var(--gold);
+      font-weight:900;
+      line-height:1;
+      margin-bottom:22px;
+    }
+    .step h3{font-size:23px;margin-bottom:8px}
+    .step .time{
+      display:inline-block;
+      color:var(--brown);
+      font-weight:900;
+      margin-bottom:14px;
+      font-size:14px;
+    }
+    .step p{color:#5b5b5b}
+
+    .free{background:white}
+    .free-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      align-items:center;
+    }
+    .free-card{
+      background:var(--off);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:36px;
+    }
+    .free-card ul{
+      list-style:none;
+      display:grid;
+      gap:14px;
+    }
+    .free-card li{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      color:#454545;
+    }
+    .free-card li b{color:var(--gold)}
+
+    .ai-section{background:var(--off)}
+    .ai-box{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:34px;
+      align-items:center;
+    }
+    .chat-panel{
+      background:#111;
+      border-radius:28px;
+      padding:30px;
+      color:white;
+      box-shadow:0 20px 55px rgba(0,0,0,.16);
+    }
+    .chat-panel h3{font-size:26px;margin-bottom:16px}
+    .chat{
+      background:#1b1b1b;
+      border:1px solid #333;
+      border-radius:18px;
+      padding:18px;
+      max-height:320px;
+      overflow:auto;
+    }
+    .message{
+      background:#252525;
+      border:1px solid #383838;
+      border-radius:14px;
+      padding:14px;
+      margin-bottom:10px;
+      color:#eee6d6;
+      font-size:15px;
+    }
+    .message a{color:var(--gold2);font-weight:900}
+    .input-row{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+    .input-row input{
+      flex:1;
+      border:1px solid #3c3c3c;
+      background:#0c0c0c;
+      color:white;
+      border-radius:999px;
+      padding:15px 18px;
+      outline:none;
+      font-size:15px;
+    }
+
+    .final{
+      color:white;
+      text-align:center;
+      padding:100px 0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.76)),
+        radial-gradient(circle at 50% 10%, rgba(201,162,74,.26), transparent 26%),
+        #050505;
+    }
+    .final h2{
+      font-size:clamp(34px,4vw,58px);
+      line-height:1.05;
+      letter-spacing:-1.5px;
+      margin-bottom:20px;
+    }
+    .final p{
+      color:#e4ddcd;
+      font-size:19px;
+      max-width:850px;
+      margin:0 auto 34px;
+    }
+    .final .hero-actions{justify-content:center;margin-bottom:0}
+
+    footer{
+      background:#050505;
+      color:#b9b1a0;
+      padding:42px 0;
+      font-size:14px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:28px;
+      border-bottom:1px solid rgba(255,255,255,.12);
+      padding-bottom:28px;
+      margin-bottom:20px;
+    }
+    footer h4{color:white;margin-bottom:10px;font-size:16px}
+    .legal{
+      color:#8f8778;
+      font-size:12px;
+      max-width:1100px;
+    }
+    .float-wa{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:40;
+      background:#25D366;
+      color:white;
+      font-weight:900;
+      border-radius:999px;
+      padding:14px 18px;
+      box-shadow:0 16px 34px rgba(0,0,0,.22);
+    }
+
+    @media(max-width:980px){
+      header{position:relative;background:#050505}
+      .menu{display:none}
+      .hero{padding:80px 0}
+      .hero-grid,.split,.free-grid,.ai-box,.footer-grid{grid-template-columns:1fr}
+      .compliance-grid{grid-template-columns:1fr 1fr}
+      .feature-grid{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .about-box{position:relative;top:auto}
+    }
+    @media(max-width:640px){
+      .nav .btn{display:none}
+      .compliance-grid,.steps{grid-template-columns:1fr}
+      .number-item{grid-template-columns:1fr}
+      .hero-actions .btn{width:100%}
+      .input-row{flex-direction:column}
+    }
+  </style>
+</head>
+
+<body>
+  <a class="float-wa" href="https://wa.me/5519978033293" target="_blank">Falar pelo WhatsApp</a>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        PHL Vision
+        <span>Pré-RJ | Reestruturação | Distressed M&A</span>
+      </a>
+      <nav class="menu">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Alternativas</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-gold" href="https://financegps.online/diag" target="_blank">Avaliar viabilidade</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">Pré-Recuperação Judicial | Business Recovery</div>
+          <h1>Antes da recuperação judicial, descubra se existe uma saída estruturada.</h1>
+          <p>
+            Quando a empresa já sente pressão de bancos, credores, fornecedores, execuções ou falta de caixa, a decisão não deve ser tomada no desespero. A PHL Vision ajuda a avaliar se ainda existe uma rota de reorganização antes da recuperação judicial.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="https://financegps.online/diag" target="_blank">Avaliar viabilidade</a>
+            <a class="btn btn-outline" href="#processo">Entender como funciona</a>
+          </div>
+          <div class="hero-tags">
+            <span>Análise pré-RJ</span>
+            <span>Mapa de credores</span>
+            <span>Reorganização financeira</span>
+            <span>M&A e capital</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Recuperação judicial pode ser uma ferramenta. Mas não deve ser a única hipótese.</h3>
+          <p>Antes de entrar em um caminho judicial, avalie se existe alternativa econômica, societária ou financeira capaz de preservar mais valor.</p>
+          <div class="checklist">
+            <div class="check"><b>✓</b> Avaliação preliminar da pressão financeira e risco de insolvência.</div>
+            <div class="check"><b>✓</b> Leitura de caixa, credores, garantias e passivos críticos.</div>
+            <div class="check"><b>✓</b> Identificação de caminhos extrajudiciais, societários ou estruturados.</div>
+            <div class="check"><b>✓</b> Direcionamento para reperfilamento, capital, M&A ou mandato PHL Vision.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="compliance">
+      <div class="container">
+        <div class="section-label">Governança antes da crise judicial</div>
+        <h2 class="section-title">Decisões tomadas antes da RJ podem preservar ou destruir valor.</h2>
+        <p class="section-lead">
+          A pré-recuperação judicial exige leitura técnica, financeira e estratégica. O objetivo não é prometer evitar a RJ, mas avaliar se existem alternativas viáveis antes de avançar para uma medida mais pesada.
+        </p>
+
+        <div class="compliance-grid">
+          <div class="compliance-card">
+            <div class="icon">01</div>
+            <h3>Análise pré-crise</h3>
+            <p>Leitura inicial do nível de pressão, urgência, passivos, credores e risco de agravamento.</p>
+          </div>
+          <div class="compliance-card">
+            <div class="icon">02</div>
+            <h3>Mapa de credores</h3>
+            <p>Organização dos principais credores, tipos de dívida, garantias, vencimentos e riscos.</p>
+          </div>
+          <div class="compliance-card">
+            <div class="icon">03</div>
+            <h3>Alternativas estruturadas</h3>
+            <p>Avaliação de reperfilamento, entrada de capital, venda parcial, NewCo, M&A ou negociação coordenada.</p>
+          </div>
+          <div class="compliance-card">
+            <div class="icon">04</div>
+            <h3>Governança da decisão</h3>
+            <p>Base para que sócios decidam com clareza, evitando movimentos precipitados ou desorganizados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="container split">
+        <div class="about-box">
+          <div class="section-label" style="color:var(--gold2)">Sobre a PHL Vision</div>
+          <h3>Uma camada estratégica antes da recuperação judicial.</h3>
+          <p>
+            A PHL Vision avalia se a empresa ainda possui operação, ativos, carteira, contratos, marca ou potencial de geração de caixa suficientes para justificar uma saída estruturada antes da RJ.
+          </p>
+        </div>
+
+        <div>
+          <div class="section-label">O que analisamos</div>
+          <h2 class="section-title">Antes de judicializar, é preciso entender se existe valor, fôlego e rota de negociação.</h2>
+          <p class="section-lead">
+            Empresas em pré-RJ costumam estar pressionadas por dívida, caixa curto e credores. A pergunta central é: ainda existe uma tese econômica capaz de sustentar uma reorganização?
+          </p>
+
+          <div class="number-list" id="servicos">
+            <div class="number-item">
+              <div class="num">01</div>
+              <div>
+                <h3>Pressão financeira</h3>
+                <p>Leitura da urgência: bancos, fintechs, FIDCs, fornecedores, protestos, execuções, bloqueios e risco de ruptura operacional.</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="num">02</div>
+              <div>
+                <h3>Viabilidade econômica</h3>
+                <p>Análise de operação, faturamento, margem, caixa, carteira, contratos e ativos que podem justificar uma tese de reorganização.</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="num">03</div>
+              <div>
+                <h3>Caminhos alternativos</h3>
+                <p>Estruturas possíveis antes ou em paralelo à RJ: reperfilamento, acordo com credores, entrada de investidor, venda parcial, M&A ou NewCo.</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="num">04</div>
+              <div>
+                <h3>Preparação para negociação</h3>
+                <p>Organização da tese, documentos, narrativa financeira e próximos passos para conversas mais sérias com partes interessadas.</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="num">05</div>
+              <div>
+                <h3>Decisão com governança</h3>
+                <p>O objetivo é ajudar o empresário a decidir se avança para RJ, reorganização extrajudicial, capital, M&A ou outra estrutura.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-dark" href="https://financegps.online/diag" target="_blank">Avaliar viabilidade</a>
+            <a class="btn btn-light" href="#processo">Ver processo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band">
+      <div class="container">
+        <div class="section-label">Por que agir antes</div>
+        <h2 class="section-title">Quanto mais tarde a empresa organiza sua estratégia, menor tende a ser seu poder de negociação.</h2>
+        <p class="section-lead">
+          A pré-RJ é o momento de buscar clareza. Sem diagnóstico, o empresário pode vender barato, aceitar condições ruins, perder controle ou entrar em um processo sem avaliar alternativas.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <h3>RJ não é plano comercial</h3>
+            <p>Recuperação judicial pode proteger a empresa em determinados cenários, mas não substitui tese econômica, caixa, operação e estratégia de reorganização.</p>
+          </div>
+          <div class="feature">
+            <h3>Alternativas precisam ser mapeadas antes</h3>
+            <p>Capital, M&A, venda parcial, negociação coordenada, reorganização societária ou reperfilamento só fazem sentido quando existe valor real no negócio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="processo">
+      <div class="container">
+        <div class="section-label">Como funciona</div>
+        <h2 class="section-title">Os 4 passos para avaliar viabilidade antes da RJ.</h2>
+        <p class="section-lead">
+          Uma jornada objetiva para entender se existe uma saída estruturada antes de medidas judiciais ou decisões de alto impacto.
+        </p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Triagem inicial</h3>
+            <span class="time">1 a 2 dias</span>
+            <p>Coleta de dados sobre dívida, credores, caixa, operação, garantias, urgência e risco de ruptura.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Diagnóstico com IA</h3>
+            <span class="time">2 a 5 dias</span>
+            <p>Organização das informações e leitura inicial de padrões, restrições e sinais de viabilidade.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Tese de alternativas</h3>
+            <span class="time">15 a 30 dias</span>
+            <p>Desenho dos caminhos possíveis: negociação, reperfilamento, capital, M&A, NewCo ou preparação para RJ.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Execução estratégica</h3>
+            <span class="time">60 a 120 dias</span>
+            <p>Mandato, negociação, organização documental, investidores, credores ou estruturação da operação escolhida.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:34px">
+          <a class="btn btn-dark" href="https://financegps.online/diag" target="_blank">Avaliar viabilidade agora</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="free" id="diagnostico">
+      <div class="container free-grid">
+        <div>
+          <div class="section-label">Avaliação de viabilidade</div>
+          <h2 class="section-title">Antes de entrar em recuperação judicial, avalie se existe uma rota mais eficiente.</h2>
+          <p class="section-lead">
+            A avaliação inicial ajuda a identificar se a empresa possui operação, ativos, caixa, contratos ou potencial suficiente para uma reorganização estruturada.
+          </p>
+          <a class="btn btn-gold" href="https://financegps.online/diag" target="_blank">Avaliar viabilidade</a>
+        </div>
+        <div class="free-card">
+          <h3 style="font-size:26px;margin-bottom:20px">O que avaliamos</h3>
+          <ul>
+            <li><b>✓</b> Nível de pressão financeira</li>
+            <li><b>✓</b> Risco de insolvência e ruptura operacional</li>
+            <li><b>✓</b> Credores, garantias e vencimentos críticos</li>
+            <li><b>✓</b> Caixa, margem e capacidade de pagamento</li>
+            <li><b>✓</b> Ativos, carteira, contratos e valor econômico</li>
+            <li><b>✓</b> Alternativas antes ou em paralelo à recuperação judicial</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-section">
+      <div class="container ai-box">
+        <div>
+          <div class="section-label">Conversa com IA</div>
+          <h2 class="section-title">Tire dúvidas iniciais sobre pré-RJ e reorganização.</h2>
+          <p class="section-lead">
+            A IA pode orientar dúvidas frequentes, explicar a avaliação de viabilidade e direcionar para uma conversa com especialista.
+          </p>
+          <a class="btn btn-dark" href="https://wa.me/5519978033293" target="_blank">Prefiro falar com especialista</a>
+        </div>
+
+        <div class="chat-panel">
+          <h3>IA PHL Vision</h3>
+          <div class="chat" id="chatBox">
+            <div class="message"><strong>IA:</strong> Olá. Posso ajudar você a entender se existe uma alternativa estruturada antes da recuperação judicial.</div>
+            <div class="message"><strong>Você pode perguntar:</strong> Preciso entrar em RJ? Ainda existe saída extrajudicial? Vale buscar investidor?</div>
+          </div>
+          <div class="input-row">
+            <input id="userQuestion" type="text" placeholder="Digite sua pergunta..." />
+            <button class="btn btn-gold" onclick="sendQuestion()">Enviar pergunta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="contato">
+      <div class="container">
+        <div class="section-label" style="color:var(--gold2)">Antes da recuperação judicial</div>
+        <h2>Avalie se existe uma saída estruturada antes de tomar uma decisão irreversível.</h2>
+        <p>
+          A PHL Vision ajuda a organizar a leitura de dívida, valor, caixa, credores e alternativas para que o empresário decida com mais clareza e governança.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://financegps.online/diag" target="_blank">Avaliar viabilidade</a>
+          <a class="btn btn-outline" href="https://wa.me/5519978033293" target="_blank">Falar pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Navegação</h4>
+        <p>Sobre<br/>Alternativas<br/>Como funciona<br/>Diagnóstico<br/>Contato</p>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <p>PHL Vision<br/>Pré-Recuperação Judicial<br/>Business Recovery<br/>TexanGroup | Drávia Invest</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p>WhatsApp: +55 19 97803-3293<br/>Diagnóstico: financegps.online/diag<br/>Página: draviainvest.com.br/phlvision02</p>
+      </div>
+    </div>
+
+    <div class="container legal">
+      Este material possui caráter informativo e não representa promessa, garantia de resultado, recomendação de investimento, captação pública, oferta pública, aprovação automática de crédito, recuperação garantida ou orientação jurídica. Qualquer operação dependerá de análise específica, documentação, viabilidade econômica, elegibilidade, riscos, negociação entre partes e estrutura jurídica adequada. Em temas jurídicos, consulte sempre advogado especializado.
+      <br/><br/>
+      © 2026 TexanGroup / PHL Vision. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script>
+    function sendQuestion(){
+      const input = document.getElementById('userQuestion');
+      const chat = document.getElementById('chatBox');
+      const q = input.value.trim();
+      if(!q){ return; }
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message';
+      userMsg.innerHTML = '<strong>Você:</strong> ' + q;
+      chat.appendChild(userMsg);
+
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'message';
+      aiMsg.innerHTML = '<strong>IA:</strong> Para responder com precisão, o melhor caminho é iniciar a avaliação de viabilidade. Ela ajuda a entender pressão financeira, credores, caixa, ativos e alternativas antes ou em paralelo à recuperação judicial. <br><br><a href="https://financegps.online/diag" target="_blank">Clique aqui para avaliar viabilidade</a> ou fale com um especialista pelo WhatsApp.';
+      chat.appendChild(aiMsg);
+
+      input.value = '';
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
